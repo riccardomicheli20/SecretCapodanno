@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Secret Santa di Capodanno</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage" aria-hidden="true">
+    <video id="bg" autoplay muted loop playsinline preload="auto">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <main>
+    <header>
+      <h1>Secret Santa <span>di Capodanno</span></h1>
+      <p class="budget">Budget: 10 €</p>
+    </header>
+
+    <section id="home" class="card" hidden>
+      <p>Ognuno pesca un nome e gli fa un regalo.</p>
+      <p class="muted">Apri il link personale che hai ricevuto per scoprire chi ti è capitato.</p>
+    </section>
+
+    <section id="draw" class="card" hidden aria-live="polite">
+      <p>Ciao <strong id="giver"></strong>!</p>
+      <div id="before">
+        <p class="muted">Controlla che nessuno stia sbirciando.</p>
+        <button id="reveal" type="button">Scopri il nome</button>
+      </div>
+      <div id="after" hidden>
+        <p class="muted">Fai il regalo a</p>
+        <p id="receiver" class="name"></p>
+        <button id="close" type="button">Chiudi</button>
+      </div>
+      <p id="closed" hidden>Segreto al sicuro. Puoi chiudere la pagina.</p>
+    </section>
+
+    <section id="error" class="card" hidden>
+      <p>Link non valido.</p>
+      <p class="muted">Controlla di averlo copiato per intero.</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

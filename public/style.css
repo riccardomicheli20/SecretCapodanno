@@ -1,0 +1,113 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #070b1a;
+  color: #fff;
+  text-align: center;
+}
+
+/* Il file è 16:9 con bande nere: si mostra solo la fascia centrale 730x1080. */
+#stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(100vw, 67.6vh);
+  width: min(100vw, 67.6dvh);
+  aspect-ratio: 730 / 1080;
+  overflow: hidden;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 6%, #000 90%, transparent);
+}
+
+#bg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+  background: linear-gradient(rgb(7 11 26 / .55), transparent 25%);
+}
+
+h1 {
+  font-size: clamp(2rem, 8vw, 4rem);
+  line-height: 1.05;
+  text-shadow: 0 2px 16px rgb(0 0 0 / .8);
+}
+
+h1 span { display: block; color: #ffd36b; }
+
+.budget {
+  display: inline-block;
+  margin-top: .75rem;
+  padding: .35rem 1rem;
+  border: 1px solid #ffd36b;
+  border-radius: 999px;
+  background: rgb(7 11 26 / .6);
+  font-weight: 600;
+}
+
+.card {
+  width: min(100%, 26rem);
+  padding: 1.5rem;
+  border: 1px solid rgb(255 255 255 / .18);
+  border-radius: 1.25rem;
+  background: rgb(7 11 26 / .72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.muted { opacity: .75; font-size: 1rem; margin-top: .5rem; }
+
+.name {
+  font-size: clamp(2.2rem, 11vw, 3.2rem);
+  font-weight: 800;
+  color: #ffd36b;
+  overflow-wrap: anywhere;
+}
+
+button {
+  margin-top: 1rem;
+  padding: .85rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd36b;
+  color: #1a1200;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Schermi larghi: video a sinistra, testi a destra. */
+@media (min-aspect-ratio: 1/1) {
+  body { background: radial-gradient(circle at 75% 30%, #1d2a55, #070b1a 65%) fixed; }
+  #stage { left: 25%; width: min(50vw, 67.6vh); width: min(50vw, 67.6dvh); }
+  main { margin-left: 50%; justify-content: center; background: none; }
+}
+
+@media (max-height: 480px) {
+  h1 { font-size: 1.6rem; }
+  main { gap: .75rem; padding-block: .75rem; }
+  .card { padding: 1rem; }
+}

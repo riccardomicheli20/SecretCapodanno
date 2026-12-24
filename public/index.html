@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="stage" aria-hidden="true">
-    <video id="bg" autoplay muted loop playsinline preload="auto">
-      <source src="video.mp4" type="video/mp4">
-    </video>
+  <div id="frame" aria-hidden="true">
+    <div id="stage">
+      <video id="bg" autoplay muted loop playsinline preload="auto">
+        <source src="video.mp4" type="video/mp4">
+      </video>
+    </div>
   </div>
 
   <main>
@@ -22,14 +24,24 @@
 
     <section id="home" class="card" hidden>
       <p>Ognuno pesca un nome e gli fa un regalo.</p>
-      <p class="muted">Apri il link personale che hai ricevuto per scoprire chi ti è capitato.</p>
+      <p class="muted">Apri il link personale che hai ricevuto per pescare il tuo nome.</p>
     </section>
 
     <section id="draw" class="card" hidden aria-live="polite">
       <p>Ciao <strong id="giver"></strong>!</p>
       <div id="before">
-        <p class="muted">Controlla che nessuno stia sbirciando.</p>
-        <button id="reveal" type="button">Scopri il nome</button>
+        <p class="muted">Tocca a te: scegli un pacco e pesca il tuo nome.</p>
+        <div id="gifts">
+          <button type="button" class="gift" aria-label="Pacco 1"></button>
+          <button type="button" class="gift" aria-label="Pacco 2"></button>
+          <button type="button" class="gift" aria-label="Pacco 3"></button>
+          <button type="button" class="gift" aria-label="Pacco 4"></button>
+          <button type="button" class="gift" aria-label="Pacco 5"></button>
+        </div>
+      </div>
+      <div id="again" hidden>
+        <p class="muted">Hai già pescato.</p>
+        <button id="review" type="button">Rivedi il nome</button>
       </div>
       <div id="after" hidden>
         <p class="muted">Fai il regalo a</p>
